@@ -1,0 +1,552 @@
+/* ==========================================================================
+   Tyler N. Miller — portfolio
+   Palette sampled directly from the Cathedral of Learning print:
+   gold #FFB81C, blue #003594 (University of Pittsburgh brand colors).
+   ========================================================================== */
+
+:root{
+  --gold:#FFB81C;
+  --blue:#003594;
+  --ink:#0A1A38;
+  --paper:#F5F7FB;
+  --panel:#FFFFFF;
+  --slate:#57678A;
+  --line:#D8DEEB;
+  --onblue:#EAF0FF;
+  --shadow:0 20px 44px -30px rgba(10,26,56,.6);
+  --measure:66ch;
+  --step--1:.8125rem;
+  --step-0:1.0625rem;
+  --step-1:1.1875rem;
+  --step-2:1.4375rem;
+  --step-3:2rem;
+  --step-4:2.75rem;
+  --step-5:clamp(3.25rem,9.5vw,6rem);
+  color-scheme:light;
+}
+
+@media (prefers-color-scheme: dark){
+  :root{
+    --ink:#E8EDF8;
+    --paper:#081225;
+    --panel:#0F1C33;
+    --slate:#9DAAC6;
+    --line:#223150;
+    --shadow:0 20px 44px -30px rgba(0,0,0,.95);
+    color-scheme:dark;
+  }
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:Inter,system-ui,-apple-system,sans-serif;
+  font-size:var(--step-0);
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block;height:auto}
+h1,h2,h3{margin:0}
+p{margin:0 0 1rem;max-width:var(--measure)}
+
+.wrap{max-width:1120px;margin:0 auto;padding:0 1.25rem}
+@media (min-width:860px){.wrap{padding:0 2.5rem}}
+
+.skip{position:absolute;left:-9999px;background:var(--blue);color:#fff;padding:.7rem 1rem;z-index:60}
+.skip:focus{left:1rem;top:1rem}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media (prefers-color-scheme: dark){:focus-visible{outline-color:var(--gold)}}
+
+/* ========== top bar ========== */
+.topbar{
+  position:fixed;
+  inset:0 0 auto 0;
+  z-index:40;
+  transition:background .28s ease, box-shadow .28s ease;
+}
+.topbar-inner{
+  max-width:1120px;
+  margin:0 auto;
+  padding:1rem 1.25rem;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1.5rem;
+}
+@media (min-width:860px){.topbar-inner{padding:1.15rem 2.5rem}}
+.wordmark{
+  font-family:"Playfair Display",serif;
+  font-weight:600;
+  font-size:var(--step-1);
+  letter-spacing:-.01em;
+  text-decoration:none;
+  color:var(--blue);
+  white-space:nowrap;
+}
+.topbar nav ul{
+  display:flex;
+  gap:1.35rem;
+  list-style:none;
+  margin:0;
+  padding:0;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+.topbar nav ul::-webkit-scrollbar{display:none}
+.topbar nav a{
+  font-family:Manrope,sans-serif;
+  font-size:var(--step--1);
+  font-weight:600;
+  text-decoration:none;
+  color:var(--blue);
+  padding:.3rem 0;
+  border-bottom:2px solid transparent;
+  white-space:nowrap;
+  transition:border-color .18s ease,opacity .18s ease;
+}
+.topbar nav a:hover{opacity:.65}
+.topbar nav a[aria-current="true"]{border-bottom-color:var(--blue)}
+/* the nav sits over the hero's blue field once the split kicks in */
+@media (min-width:860px){
+  .topbar nav a{color:#fff}
+  .topbar nav a[aria-current="true"]{border-bottom-color:var(--gold)}
+}
+/* small screens: drop the wordmark, let the section list use the full bar */
+@media (max-width:620px){
+  .topbar-inner{gap:0}
+  .wordmark{display:none}
+  .topbar nav{width:100%}
+  .topbar nav ul{gap:1.1rem}
+}
+
+/* scrolled past the hero: bar fills in */
+.topbar.pinned{background:var(--blue);box-shadow:0 1px 0 rgba(255,184,28,.55)}
+.topbar.pinned .wordmark,
+.topbar.pinned nav a{color:#fff}
+.topbar.pinned nav a[aria-current="true"]{border-bottom-color:var(--gold)}
+
+/* ========== hero: hard gold / blue split ========== */
+.hero{
+  background:var(--gold);
+  position:relative;
+  overflow:hidden;
+}
+@media (min-width:860px){
+  .hero{
+    min-height:100vh;
+    display:grid;
+    align-items:center;
+    background:linear-gradient(90deg,var(--gold) 0 54%,var(--blue) 54% 100%);
+  }
+}
+.hero-inner{
+  max-width:1120px;
+  margin:0 auto;
+  padding:6.5rem 1.25rem 0;
+  display:grid;
+  gap:3rem;
+  width:100%;
+}
+@media (min-width:860px){
+  .hero-inner{
+    grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+    align-items:center;
+    gap:4rem;
+    padding:7rem 2.5rem 5rem;
+  }
+}
+.hero-text{color:var(--blue)}
+.hero h1{
+  font-family:"Playfair Display",serif;
+  font-weight:700;
+  font-size:var(--step-5);
+  line-height:.9;
+  letter-spacing:-.028em;
+  margin:0 0 1.1rem;
+}
+.hero h1 span{display:block}
+.rule{height:4px;width:5rem;background:var(--blue);margin:0 0 1.5rem}
+.stand{
+  font-family:Manrope,sans-serif;
+  font-weight:600;
+  font-size:var(--step-2);
+  line-height:1.34;
+  max-width:24ch;
+  margin:0 0 1.2rem;
+}
+.hero .sub{
+  max-width:44ch;
+  margin:0 0 2.1rem;
+  color:#0C2A68;
+}
+.actions{display:flex;flex-wrap:wrap;gap:.7rem;padding-bottom:1rem}
+.btn{
+  font-family:Manrope,sans-serif;
+  font-weight:700;
+  font-size:var(--step--1);
+  text-decoration:none;
+  padding:.78rem 1.25rem;
+  border:2px solid var(--blue);
+  background:var(--blue);
+  color:#fff;
+  cursor:pointer;
+  transition:transform .14s ease, background .18s ease, color .18s ease;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--blue)}
+.btn.ghost:hover{background:var(--blue);color:#fff}
+
+.portrait{margin:0;position:relative;align-self:end}
+.portrait img{
+  width:100%;
+  max-width:24rem;
+  margin:0 auto;
+  box-shadow:var(--shadow);
+}
+@media (max-width:859px){
+  .portrait{
+    margin:0 -1.25rem;
+    padding:2.25rem 1.25rem 0;
+    background:var(--blue);
+  }
+  .portrait img{max-width:18rem}
+}
+@media (min-width:860px){
+  .portrait::after{
+    content:"";
+    position:absolute;
+    right:-.85rem;
+    bottom:-.85rem;
+    width:55%;
+    height:35%;
+    border-right:4px solid var(--gold);
+    border-bottom:4px solid var(--gold);
+  }
+}
+
+/* ========== facts strip ========== */
+.strip{background:var(--blue);color:#fff}
+.strip dl{
+  max-width:1120px;
+  margin:0 auto;
+  padding:1.6rem 1.25rem;
+  display:grid;
+  gap:1.1rem 2.5rem;
+  grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));
+}
+@media (min-width:860px){.strip dl{padding:1.9rem 2.5rem}}
+.strip div{display:grid;gap:.12rem}
+.strip dt{
+  font-family:Manrope,sans-serif;
+  font-size:var(--step--1);
+  color:var(--gold);
+  font-weight:600;
+  margin:0;
+}
+.strip dd{
+  margin:0;
+  font-family:Manrope,sans-serif;
+  font-weight:600;
+  font-size:var(--step-0);
+}
+
+/* ========== generic bands ========== */
+.band{padding:5rem 0 4rem;border-bottom:1px solid var(--line)}
+@media (min-width:860px){.band{padding:6.5rem 0 5rem}}
+.band.tight{padding-top:4.5rem}
+.band > .wrap > h2,
+.band h2{
+  font-family:"Playfair Display",serif;
+  font-weight:600;
+  font-size:var(--step-3);
+  line-height:1.08;
+  letter-spacing:-.02em;
+  margin:0 0 .5rem;
+}
+.lede{color:var(--slate);max-width:60ch;margin:0 0 2.5rem;font-size:var(--step-1);line-height:1.52}
+
+/* ========== projects ========== */
+.projects{list-style:none;margin:0;padding:0;display:grid;gap:1.25rem}
+.project{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-top:4px solid var(--gold);
+  padding:1.6rem 1.5rem 1.4rem;
+  box-shadow:var(--shadow);
+}
+@media (min-width:860px){.project{padding:2rem 2.25rem 1.75rem}}
+.project-head{display:flex;flex-wrap:wrap;gap:.3rem 1.5rem;align-items:baseline;justify-content:space-between}
+.project h3{
+  font-family:Manrope,sans-serif;
+  font-weight:800;
+  font-size:var(--step-2);
+  letter-spacing:-.015em;
+}
+.when{
+  font-family:Manrope,sans-serif;
+  font-size:var(--step--1);
+  color:var(--slate);
+  margin:0;
+}
+.role-note{
+  font-family:Manrope,sans-serif;
+  font-size:var(--step--1);
+  font-weight:600;
+  color:var(--blue);
+  margin:.5rem 0 1rem;
+  max-width:none;
+}
+@media (prefers-color-scheme: dark){.role-note{color:var(--gold)}}
+.project ul{margin:0 0 1.1rem;padding-left:1.15rem;display:grid;gap:.45rem;max-width:var(--measure)}
+.project li::marker{color:var(--gold)}
+.links{display:flex;flex-wrap:wrap;gap:1.25rem;margin:0}
+.links a{
+  font-family:Manrope,sans-serif;
+  font-size:var(--step--1);
+  font-weight:700;
+  color:var(--blue);
+  text-decoration:none;
+  border-bottom:2px solid var(--gold);
+  padding-bottom:1px;
+  transition:background .18s ease;
+}
+.links a:hover{background:var(--gold)}
+@media (prefers-color-scheme: dark){
+  .links a{color:var(--gold)}
+  .links a:hover{background:var(--gold);color:#081225}
+}
+
+/* ========== experience accordion ========== */
+.role{border-top:1px solid var(--line)}
+.role:last-of-type{border-bottom:1px solid var(--line)}
+.role h3{font-size:inherit;font-weight:inherit;font-family:inherit;letter-spacing:normal}
+.role-head{
+  width:100%;
+  background:none;
+  border:0;
+  padding:1.5rem 0;
+  text-align:left;
+  cursor:pointer;
+  color:inherit;
+  font:inherit;
+  display:flex;
+  flex-wrap:wrap;
+  gap:.4rem 1.5rem;
+  align-items:center;
+  justify-content:space-between;
+}
+.role-id{display:block}
+.role-title{
+  display:block;
+  font-family:Manrope,sans-serif;
+  font-weight:700;
+  font-size:var(--step-1);
+  line-height:1.3;
+  transition:color .18s ease;
+}
+.role-head:hover .role-title{color:var(--blue)}
+@media (prefers-color-scheme: dark){.role-head:hover .role-title{color:var(--gold)}}
+.role-org{
+  display:block;
+  font-family:Manrope,sans-serif;
+  font-size:var(--step--1);
+  color:var(--slate);
+  margin-top:.22rem;
+}
+.role-when{
+  font-family:Manrope,sans-serif;
+  font-size:var(--step--1);
+  color:var(--slate);
+  display:flex;
+  align-items:center;
+  gap:.9rem;
+  white-space:nowrap;
+}
+.chev{
+  width:1.5rem;height:1.5rem;flex:none;
+  border:2px solid var(--line);
+  border-radius:50%;
+  display:grid;place-items:center;
+  transition:transform .24s ease, background .24s ease, border-color .24s ease;
+}
+.chev svg{width:.66rem;height:.66rem;stroke:currentColor;stroke-width:2.4;fill:none;color:var(--ink)}
+.role-head[aria-expanded="true"] .chev{transform:rotate(180deg);background:var(--gold);border-color:var(--gold)}
+.role-head[aria-expanded="true"] .chev svg{color:#0A1A38}
+.role-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.role-body > div{overflow:hidden}
+.role.open .role-body{grid-template-rows:1fr}
+.role-inner{padding:0 0 1.8rem}
+.role-inner ul{margin:0;padding-left:1.15rem;display:grid;gap:.5rem;max-width:var(--measure)}
+.role-inner li::marker{color:var(--gold)}
+
+/* ========== education: blue field, image blends at its own edge ========== */
+.band.field{
+  background:var(--blue);
+  color:#fff;
+  border-bottom:0;
+}
+.band.field h2,
+.band.field h3{color:#fff}
+.band.field .lede{color:var(--onblue);max-width:46ch}
+.edu-grid{display:grid;gap:3rem}
+@media (min-width:900px){
+  .edu-grid{grid-template-columns:minmax(0,1fr) minmax(0,495px);gap:3.5rem;align-items:start}
+}
+.courses-head{
+  font-family:Manrope,sans-serif;
+  font-size:var(--step--1);
+  font-weight:700;
+  color:var(--gold) !important;
+  margin:0 0 .75rem;
+}
+.courses{
+  list-style:none;
+  margin:0 0 1.75rem;
+  padding:0;
+  display:grid;
+  gap:0;
+  max-width:36rem;
+}
+.courses li{
+  font-family:Manrope,sans-serif;
+  font-size:var(--step--1);
+  padding:.6rem 0;
+  border-bottom:1px solid rgba(255,255,255,.18);
+}
+.courses li:first-child{border-top:1px solid rgba(255,255,255,.18)}
+.hs-note{color:var(--onblue);margin:0;font-size:var(--step--1);font-family:Manrope,sans-serif}
+.cathedral{margin:0}
+.cathedral img{width:100%}
+.cathedral figcaption{
+  font-family:Manrope,sans-serif;
+  font-size:var(--step--1);
+  color:var(--onblue);
+  margin-top:.9rem;
+}
+
+/* ========== skills ========== */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.75rem}
+.filters button{
+  font-family:Manrope,sans-serif;
+  font-size:var(--step--1);
+  font-weight:700;
+  padding:.45rem .95rem;
+  border:2px solid var(--line);
+  background:transparent;
+  color:var(--slate);
+  cursor:pointer;
+  transition:color .18s ease,border-color .18s ease,background .18s ease;
+}
+.filters button:hover{color:var(--ink);border-color:var(--ink)}
+.filters button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+@media (prefers-color-scheme: dark){
+  .filters button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#081225}
+}
+.skills{
+  list-style:none;padding:0;margin:0;
+  display:grid;gap:.5rem;
+  grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));
+}
+.skills li{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-left:4px solid var(--blue);
+  padding:.7rem .85rem;
+  font-family:Manrope,sans-serif;
+  font-size:var(--step--1);
+  font-weight:600;
+}
+.skills li[hidden]{display:none}
+
+/* ========== activities ========== */
+.act-grid{display:grid;gap:2.5rem;margin-bottom:3.5rem}
+@media (min-width:900px){.act-grid{grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:3.5rem;align-items:start}}
+.act{padding:0 0 1.5rem 1.25rem;border-left:3px solid var(--gold);margin-bottom:1.5rem}
+.act:last-child{margin-bottom:0;padding-bottom:0}
+.act h3{font-family:Manrope,sans-serif;font-weight:700;font-size:var(--step-1);margin:0 0 .15rem}
+.act .when{margin:0 0 .5rem}
+.act p:last-child{margin:0}
+.panther{margin:0}
+.panther img{box-shadow:var(--shadow)}
+.panther figcaption{font-family:Manrope,sans-serif;font-size:var(--step--1);color:var(--slate);margin-top:.85rem}
+.awards-head{
+  font-family:"Playfair Display",serif;
+  font-weight:600;
+  font-size:var(--step-2);
+  margin:0 0 1.25rem;
+}
+.awards{list-style:none;margin:0;padding:0;display:grid;gap:0;max-width:50rem}
+.awards li{
+  display:grid;
+  gap:.2rem;
+  padding:1rem 0;
+  border-bottom:1px solid var(--line);
+}
+.awards li:first-child{border-top:1px solid var(--line)}
+.awards b{font-family:Manrope,sans-serif;font-weight:700}
+.awards span{color:var(--slate);font-size:var(--step--1)}
+
+/* ========== contact ========== */
+.band.contact{border-bottom:0}
+.copy-row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:2rem}
+.copy-row code{
+  font-family:Manrope,sans-serif;
+  font-size:var(--step-1);
+  font-weight:600;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-left:4px solid var(--gold);
+  padding:.7rem 1rem;
+}
+.copybtn{
+  font-family:Manrope,sans-serif;font-size:var(--step--1);font-weight:700;
+  border:2px solid var(--line);background:transparent;color:var(--ink);
+  padding:.7rem 1rem;cursor:pointer;
+  transition:border-color .18s ease,background .18s ease,color .18s ease;
+}
+.copybtn:hover{border-color:var(--ink)}
+.copybtn.done{background:var(--gold);border-color:var(--gold);color:#0A1A38}
+.contact-list{display:grid;gap:0;margin:0;max-width:34rem}
+.contact-list div{
+  display:flex;justify-content:space-between;gap:1.5rem;
+  padding:.78rem 0;border-bottom:1px solid var(--line);
+  font-family:Manrope,sans-serif;font-size:var(--step--1);
+}
+.contact-list div:first-child{border-top:1px solid var(--line)}
+.contact-list dt{margin:0;color:var(--slate)}
+.contact-list dd{margin:0;font-weight:600;text-align:right}
+.contact-list a{color:inherit;text-decoration:none;border-bottom:2px solid var(--gold)}
+
+/* ========== footer ========== */
+footer{background:var(--blue);color:#fff}
+footer .wrap{
+  display:flex;flex-wrap:wrap;gap:1rem;
+  justify-content:space-between;align-items:center;
+  padding-top:2rem;padding-bottom:2rem;
+}
+footer p{margin:0;font-family:Manrope,sans-serif;font-size:var(--step--1);color:var(--onblue);max-width:none}
+.totop{
+  font-family:Manrope,sans-serif;font-size:var(--step--1);font-weight:700;
+  color:var(--gold);text-decoration:none;border-bottom:2px solid transparent;
+}
+.totop:hover{border-bottom-color:var(--gold)}
+
+/* ========== one page-load reveal, motion-safe ========== */
+.hero-text > *{opacity:0;transform:translateY(16px)}
+.loaded .hero-text > *{
+  opacity:1;transform:none;
+  transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.3,1);
+}
+.loaded .hero-text > *:nth-child(2){transition-delay:.07s}
+.loaded .hero-text > *:nth-child(3){transition-delay:.12s}
+.loaded .hero-text > *:nth-child(4){transition-delay:.18s}
+.loaded .hero-text > *:nth-child(5){transition-delay:.24s}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important}
+  .hero-text > *{opacity:1;transform:none}
+}
